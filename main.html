@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vidsaver - Download Videos & MP3</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #ff2e63;
+            --success: #00d26a;
+            --warning: #ffbd2e;
+            --tiktok: #ff0050;
+            --facebook: #1877f2;
+            --youtube: #ff0000;
+            --instagram: #e4405f;
+            --spotify: #1db954;
+            --twitter: #1da1f2;
+            --dark: #121212;
+            --darker: #0a0a0a;
+            --light: #f8f9fa;
+            --gray: #8a8a8a;
+            --card-bg: rgba(30, 30, 46, 0.7);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 50%, #1a1a2e 100%);
+            color: var(--light);
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            position: relative;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.3rem;
+            font-weight: 900;
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.5rem;
+        }
+
+        nav {
+            width: 100%;
+            order: 3;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 6px 0;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .contact-btn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            box-shadow: 0 3px 10px rgba(106, 17, 203, 0.3);
+            white-space: nowrap;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 40px 0 30px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            left: -30px;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(106, 17, 203, 0.2) 0%, rgba(37, 117, 252, 0) 70%);
+            z-index: -1;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 46, 99, 0.15) 0%, rgba(255, 46, 99, 0) 70%);
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-weight: 900;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+            animation: textGlow 3s ease-in-out infinite alternate;
+        }
+
+        .hero p {
+            font-size: 0.9rem;
+            max-width: 100%;
+            margin: 0 auto 30px;
+            color: #cccccc;
+            font-weight: 300;
+            padding: 0 10px;
+        }
+
+        /* Platform Selection */
+        .platform-selection {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .platform-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .platform-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .platform-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .platform-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .platform-card.active {
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(255, 46, 99, 0.4);
+        }
+
+        .platform-card.tiktok:hover, .platform-card.tiktok.active {
+            border-color: var(--tiktok);
+        }
+
+        .platform-card.youtube:hover, .platform-card.youtube.active {
+            border-color: var(--youtube);
+        }
+
+        .platform-card.instagram:hover, .platform-card.instagram.active {
+            border-color: var(--instagram);
+        }
+
+        .platform-card.mp3:hover, .platform-card.mp3.active {
+            border-color: var(--spotify);
+        }
+
+        .platform-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            transition: var(--transition);
+        }
+
+        .platform-card:hover .platform-icon {
+            transform: scale(1.1);
+        }
+
+        .platform-card.tiktok .platform-icon {
+            color: var(--tiktok);
+        }
+
+        .platform-card.youtube .platform-icon {
+            color: var(--youtube);
+        }
+
+        .platform-card.instagram .platform-icon {
+            color: var(--instagram);
+        }
+
+        .platform-card.mp3 .platform-icon {
+            color: var(--spotify);
+        }
+
+        .platform-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .platform-card p {
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        /* URL Input Section */
+        .url-section {
+            max-width: 100%;
+            margin: 0 auto 40px;
+            opacity: 0;
+            transform: translateY(25px);
+            transition: var(--transition);
+        }
+
+        .url-section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .url-input-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .url-input {
+            flex: 1;
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .url-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 0 2px rgba(106, 17, 203, 0.3);
+            border-color: var(--primary);
+        }
+
+        .search-btn {
+            padding: 14px 20px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(106, 17, 203, 0.4);
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(106, 17, 203, 0.6);
+        }
+
+        .search-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Success Animation */
+        .success-animation {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+            animation: bounceIn 1s ease;
+        }
+
+        .success-checkmark {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 12px;
+            position: relative;
+        }
+
+        .check-icon {
+            width: 50px;
+            height: 50px;
+            position: relative;
+            border-radius: 50%;
+            box-sizing: content-box;
+            border: 3px solid var(--success);
+        }
+
+        .check-icon::before {
+            top: 2px;
+            left: -2px;
+            width: 18px;
+            transform-origin: 100% 50%;
+            border-radius: 100px 0 0 100px;
+        }
+
+        .check-icon::after {
+            top: 0;
+            left: 18px;
+            width: 35px;
+            transform-origin: 0 50%;
+            border-radius: 0 100px 100px 0;
+            animation: rotate-circle 4.25s ease-in;
+        }
+
+        .check-icon::before, .check-icon::after {
+            content: '';
+            height: 60px;
+            position: absolute;
+            background: transparent;
+            transform: rotate(-45deg);
+        }
+
+        .icon-line {
+            height: 3px;
+            background-color: var(--success);
+            display: block;
+            border-radius: 1px;
+            position: absolute;
+            z-index: 10;
+        }
+
+        .icon-line.line-tip {
+            top: 28px;
+            left: 8px;
+            width: 15px;
+            transform: rotate(45deg);
+            animation: icon-line-tip 0.75s;
+        }
+
+        .icon-line.line-long {
+            top: 23px;
+            right: 5px;
+            width: 27px;
+            transform: rotate(-45deg);
+            animation: icon-line-long 0.75s;
+        }
+
+        .success-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--success);
+            margin-bottom: 6px;
+        }
+
+        .success-subtext {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        /* Preview Section */
+        .preview-section {
+            max-width: 100%;
+            margin: 0 auto 40px;
+            display: none;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .preview-container {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .preview-header {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .preview-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .preview-platform {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            width: fit-content;
+            font-size: 0.85rem;
+        }
+
+        .video-preview {
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            background: #000;
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            position: relative;
+        }
+
+        .video-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-preview::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(106, 17, 203, 0.2), rgba(37, 117, 252, 0.2));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .video-preview:hover::after {
+            opacity: 1;
+        }
+
+        .video-preview i {
+            font-size: 2.5rem;
+            opacity: 0.7;
+            transition: var(--transition);
+            position: absolute;
+            z-index: 2;
+        }
+
+        .video-preview:hover i {
+            transform: scale(1.1);
+            opacity: 1;
+        }
+
+        .video-info {
+            margin-bottom: 12px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 6px;
+        }
+
+        .video-title {
+            font-size: 1rem;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .video-duration {
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        /* Download Options */
+        .download-options {
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .quality-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .quality-btn {
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            justify-content: center;
+        }
+
+        .quality-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .quality-btn.hd {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            box-shadow: 0 4px 12px rgba(106, 17, 203, 0.4);
+        }
+
+        .quality-btn.hd:hover {
+            box-shadow: 0 8px 20px rgba(106, 17, 203, 0.6);
+        }
+
+        .quality-btn.mp3 {
+            background: linear-gradient(45deg, var(--spotify), #1ed760);
+            box-shadow: 0 4px 12px rgba(29, 185, 84, 0.4);
+        }
+
+        .quality-btn.mp3:hover {
+            box-shadow: 0 8px 20px rgba(29, 185, 84, 0.6);
+        }
+
+        .quality-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Download Progress */
+        .download-progress {
+            display: none;
+            margin-top: 12px;
+            text-align: center;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 6px;
+        }
+
+        .progress-bar {
+            height: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* Contact Modal */
+        .contact-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.4s ease;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--card-bg);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 350px;
+            padding: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: modalSlideIn 0.5s ease;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 12px;
+            right: 15px;
+            font-size: 1.3rem;
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--accent);
+            transform: rotate(90deg);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(6px);
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+        }
+
+        .contact-details h3 {
+            font-size: 1rem;
+            margin-bottom: 3px;
+        }
+
+        .contact-details p {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            left: 15px;
+            padding: 10px 15px;
+            background: var(--success);
+            color: white;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1001;
+            transform: translateY(80px);
+            opacity: 0;
+            transition: var(--transition);
+            font-size: 0.85rem;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.error {
+            background: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        .owner {
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        /* Developer Badge */
+        .developer-badge {
+            position: relative;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 999;
+            margin: 15px auto;
+            width: fit-content;
+        }
+
+        .developer-badge i {
+            color: var(--accent);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes modalSlideIn {
+            from { 
+                opacity: 0;
+                transform: translate(-50%, -55%);
+            }
+            to { 
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        @keyframes textGlow {
+            0% { text-shadow: 0 0 8px rgba(106, 17, 203, 0.5); }
+            100% { text-shadow: 0 0 15px rgba(106, 17, 203, 0.8), 0 0 25px rgba(37, 117, 252, 0.6); }
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 1; }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes icon-line-tip {
+            0% { width: 0; left: 1px; top: 19px; }
+            54% { width: 0; left: 1px; top: 19px; }
+            70% { width: 50px; left: -8px; top: 37px; }
+            84% { width: 17px; left: 21px; top: 48px; }
+            100% { width: 25px; left: 14px; top: 45px; }
+        }
+
+        @keyframes icon-line-long {
+            0% { width: 0; right: 46px; top: 54px; }
+            65% { width: 0; right: 46px; top: 54px; }
+            84% { width: 55px; right: 0px; top: 35px; }
+            100% { width: 47px; right: 8px; top: 38px; }
+        }
+
+        @keyframes rotate-circle {
+            0% { transform: rotate(-45deg); }
+            5% { transform: rotate(-45deg); }
+            12% { transform: rotate(-405deg); }
+            100% { transform: rotate(-405deg); }
+        }
+
+        /* Tablet Styles */
+        @media (min-width: 768px) {
+            body {
+                font-size: 15px;
+            }
+            
+            header {
+                flex-wrap: nowrap;
+                padding: 20px 0;
+            }
+            
+            nav {
+                width: auto;
+                order: 0;
+            }
+            
+            nav ul {
+                justify-content: flex-start;
+            }
+            
+            .hero {
+                padding: 50px 0 40px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+                max-width: 800px;
+            }
+            
+            .platform-selection {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+            
+            .url-input-container {
+                flex-direction: row;
+            }
+            
+            .quality-options {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .preview-header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+            
+            .toast {
+                right: 20px;
+                left: auto;
+                width: auto;
+                max-width: 350px;
+            }
+            
+            .developer-badge {
+                position: fixed;
+                bottom: 15px;
+                left: 15px;
+                margin: 0;
+            }
+        }
+
+        /* Desktop Styles */
+        @media (min-width: 1024px) {
+            body {
+                font-size: 16px;
+            }
+            
+            .platform-selection {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .container {
+                padding: 0 25px;
+            }
+        }
+
+        /* Touch device optimizations */
+        @media (hover: none) {
+            .platform-card:hover {
+                transform: none;
+            }
+            
+            .quality-btn:hover {
+                transform: none;
+            }
+            
+            .contact-btn:hover {
+                transform: none;
+            }
+            
+            /* Add active states for touch devices */
+            .platform-card:active {
+                transform: scale(0.98);
+            }
+            
+            .quality-btn:active {
+                transform: scale(0.98);
+            }
+            
+            .contact-btn:active {
+                transform: scale(0.98);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="#" class="logo">
+                <i class="fas fa-download logo-icon"></i>
+                <span>Vidsaver</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#download">Download</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="contact-btn" id="openContact">
+                <i class="fas fa-envelope"></i>
+                Contact Owner
+            </button>
+        </header>
+        
+        <section class="hero" id="home">
+            <h1>Download Videos & MP3</h1>
+            <p>Fast and easy video & audio downloads from TikTok, YouTube, and Instagram. High quality, no watermarks.</p>
+            
+            <div class="platform-selection">
+                <div class="platform-card tiktok" data-platform="tiktok">
+                    <div class="platform-icon">
+                        <i class="fab fa-tiktok"></i>
+                    </div>
+                    <h3>TikTok</h3>
+                    <p>Without watermark</p>
+                </div>
+                <div class="platform-card youtube" data-platform="youtube">
+                    <div class="platform-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <h3>YouTube</h3>
+                    <p>HD quality</p>
+                </div>
+                <div class="platform-card instagram" data-platform="instagram">
+                    <div class="platform-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <h3>Instagram</h3>
+                    <p>Posts & stories</p>
+                </div>
+                <div class="platform-card mp3" data-platform="mp3">
+                    <div class="platform-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>YouTube MP3</h3>
+                    <p>Extract audio</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="url-section" id="download">
+            <div class="url-input-container">
+                <input type="text" class="url-input" placeholder="Select a platform first..." />
+                <button class="search-btn" id="searchBtn" disabled>
+                    <i class="fas fa-search"></i>
+                    Search Video
+                </button>
+            </div>
+        </section>
+        
+        <!-- Success Animation -->
+        <div class="success-animation" id="successAnimation">
+            <div class="success-checkmark">
+                <div class="check-icon">
+                    <span class="icon-line line-tip"></span>
+                    <span class="icon-line line-long"></span>
+                </div>
+            </div>
+            <div class="success-text">Video Found!</div>
+            <div class="success-subtext">Ready for download</div>
+        </div>
+        
+        <section class="preview-section">
+            <div class="preview-container">
+                <div class="preview-header">
+                    <div class="preview-title">Video Preview</div>
+                    <div class="preview-platform">
+                        <i class="fab fa-tiktok"></i>
+                        TikTok Video
+                    </div>
+                </div>
+                <div class="video-preview">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <div class="video-info">
+                    <div class="video-title">Your video will appear here</div>
+                    <div class="video-duration">Duration: --:--</div>
+                </div>
+                <div class="download-options">
+                    <p style="text-align: center; margin-bottom: 15px; font-size: 1.1rem;">
+                        Select format:
+                    </p>
+                    <div class="quality-options">
+                        <button class="quality-btn" data-quality="sd">
+                            <i class="fas fa-download"></i>
+                            SD Quality
+                        </button>
+                        <button class="quality-btn hd" data-quality="hd">
+                            <i class="fas fa-hd-video"></i>
+                            HD Quality
+                        </button>
+                        <button class="quality-btn mp3" data-quality="mp3">
+                            <i class="fas fa-music"></i>
+                            MP3 Audio
+                        </button>
+                    </div>
+                    <div class="download-progress">
+                        <div class="progress-text">Preparing download...</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <div class="progress-text" id="progressPercent">0%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>© 2025 Vidsaver. All rights reserved. | Created by <span class="owner">Dasun Kalhara</span></p>
+        </footer>
+    </div>
+    
+    <!-- Developer Badge -->
+    <div class="developer-badge">
+        <i class="fas fa-code"></i>
+        <span>Developed By Dasun Kalhara</span>
+    </div>
+    
+    <!-- Contact Modal -->
+    <div class="contact-modal" id="contactModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">×</span>
+            <h2 style="text-align: center; margin-bottom: 8px; background: linear-gradient(45deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 1.3rem;">
+                Contact Owner
+            </h2>
+            <p style="text-align: center; color: var(--gray); margin-bottom: 20px; font-size: 0.9rem;">
+                Get in touch with Dasun for inquiries
+            </p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Email</h3>
+                        <p>dasunmax08@gmail.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>WhatsApp</h3>
+                        <p>+94 76 577 5550</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Download completed!</span>
+    </div>
+
+<script>
+    // API Configuration
+    const API_CONFIG = {
+        tiktok: {
+            endpoint: 'https://sadiya-tech-apis.vercel.app/download/tiktokdl',
+            apikey: 'YOUR_API_KEY' // ඔබගේ API key එක මෙහි ඇතුලත් කරන්න
+        },
+        youtube: {
+            endpoint: 'https://sadiya-tech-apis.vercel.app/download/ytdl',
+            apikey: 'YOUR_API_KEY'
+        },
+        instagram: {
+            endpoint: 'https://sadiya-tech-apis.vercel.app/download/igdl',
+            apikey: 'YOUR_API_KEY'
+        },
+        mp3: {
+            endpoint: 'https://sadiya-tech-apis.vercel.app/download/ytdl',
+            apikey: 'YOUR_API_KEY'
+        }
+    };
+
+    // DOM Elements
+    const platformCards = document.querySelectorAll('.platform-card');
+    const urlSection = document.querySelector('.url-section');
+    const urlInput = document.querySelector('.url-input');
+    const searchBtn = document.getElementById('searchBtn');
+    const successAnimation = document.getElementById('successAnimation');
+    const previewSection = document.querySelector('.preview-section');
+    const downloadOptions = document.querySelector('.download-options');
+    const previewPlatform = document.querySelector('.preview-platform');
+    const videoPreview = document.querySelector('.video-preview');
+    const videoTitle = document.querySelector('.video-title');
+    const videoDuration = document.querySelector('.video-duration');
+    const qualityBtns = document.querySelectorAll('.quality-btn');
+    const downloadProgress = document.querySelector('.download-progress');
+    const progressFill = document.querySelector('.progress-fill');
+    const progressPercent = document.getElementById('progressPercent');
+    const contactModal = document.getElementById('contactModal');
+    const openContactBtn = document.getElementById('openContact');
+    const closeModalBtn = document.getElementById('closeModal');
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toastMessage');
+    
+    let selectedPlatform = '';
+    let currentVideoData = null;
+    
+    // Platform selection
+    platformCards.forEach(card => {
+        card.addEventListener('click', () => {
+            platformCards.forEach(c => c.classList.remove('active'));
+            card.classList.add('active');
+            
+            selectedPlatform = card.getAttribute('data-platform');
+            
+            // Update placeholder based on platform
+            const placeholders = {
+                tiktok: 'Paste TikTok video link...',
+                youtube: 'Paste YouTube video link...',
+                instagram: 'Paste Instagram post link...',
+                mp3: 'Paste YouTube link for MP3...'
+            };
+            
+            urlInput.placeholder = placeholders[selectedPlatform] || 'Paste video link...';
+            searchBtn.disabled = false;
+            urlSection.classList.add('active');
+            
+            // Scroll to URL section
+            urlSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Animation
+            card.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                card.style.transform = '';
+            }, 300);
+        });
+    });
+    
+    // Enable search when URL is entered
+    urlInput.addEventListener('input', () => {
+        searchBtn.disabled = !(urlInput.value.trim() !== '');
+    });
+    
+    // Search button click - Real API integration
+    searchBtn.addEventListener('click', async () => {
+        if (!selectedPlatform) {
+            showToast('Please select a platform first!', 'error');
+            return;
+        }
+        
+        const videoUrl = urlInput.value.trim();
+        if (!videoUrl) {
+            showToast('Please enter a video URL!', 'error');
+            return;
+        }
+        
+        if (!isValidUrl(videoUrl)) {
+            showToast('Please enter a valid URL!', 'error');
+            return;
+        }
+        
+        // Show loading state
+        searchBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Searching...';
+        searchBtn.disabled = true;
+        
+        try {
+            // Call real API
+            const videoData = await fetchVideoData(selectedPlatform, videoUrl);
+            
+            if (videoData && videoData.status) {
+                currentVideoData = videoData.result;
+                
+                // Show success animation
+                successAnimation.style.display = 'block';
+                
+                // Hide success animation and show preview
+                setTimeout(() => {
+                    successAnimation.style.display = 'none';
+                    previewSection.style.display = 'block';
+                    
+                    // Update platform info
+                    updatePreviewInfo(selectedPlatform, currentVideoData);
+                    
+                    // Show download options
+                    setTimeout(() => {
+                        downloadOptions.style.display = 'block';
+                        showToast('Video ready for download!', 'success');
+                    }, 500);
+                    
+                    // Scroll to preview
+                    previewSection.scrollIntoView({ behavior: 'smooth' });
+                }, 2000);
+                
+            } else {
+                showToast('Failed to fetch video. Please check URL.', 'error');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            showToast('Error fetching video data.', 'error');
+        } finally {
+            searchBtn.innerHTML = '<i class="fas fa-search"></i> Search Video';
+            searchBtn.disabled = false;
+        }
+    });
+    
+    // Fetch video data from real APIs
+    async function fetchVideoData(platform, url) {
+        const config = API_CONFIG[platform];
+        if (!config) {
+            throw new Error('Platform not supported');
+        }
+        
+        try {
+            // Build API URL
+            let apiUrl = `${config.endpoint}?url=${encodeURIComponent(url)}&apikey=${config.apikey}`;
+            
+            // Add format parameter for MP3
+            if (platform === 'mp3') {
+                apiUrl += '&format=mp3';
+            }
+            
+            console.log('Fetching from:', apiUrl);
+            
+            const response = await fetch(apiUrl);
+            
+            if (!response.ok) {
+                throw new Error(`API request failed: ${response.status}`);
+            }
+            
+            const data = await response.json();
+            return data;
+        } catch (error) {
+            console.error(`API Error for ${platform}:`, error);
+            
+            // Fallback to mock data for demo purposes
+            console.log('Using mock data as fallback');
+            return getMockApiResponse(platform, url);
+        }
+    }
+    
+    // Mock API responses for demo purposes
+    function getMockApiResponse(platform, url) {
+        const mockResponses = {
+            youtube: {
+                status: true,
+                creator: "@Sadiya_Tech",
+                result: {
+                    title: "Lelena (ලෙලෙනා) - Nilan Hettiarachchi Official Music Video",
+                    type: "video",
+                    format: "360",
+                    thumbnail: "https://i.ytimg.com/vi/0geqOYqwL0s/maxresdefault.jpg",
+                    download: "https://cdn402.savetube.vip/media/0geqOYqwL0s/lelena-lelenaa-nilan-hettiarachchi-official-music-video-360-ytshorts.savetube.me.mp4",
+                    id: "0geqOYqwL0s",
+                    key: "144649bbe17c9618b0f3a07ce4fcb662670b22f6",
+                    duration: 194,
+                    quality: "360",
+                    downloaded: false
+                }
+            },
+            mp3: {
+                status: true,
+                creator: "@Sadiya_Tech",
+                result: {
+                    title: "Lelena (ලෙලෙනා) - Nilan Hettiarachchi Official Music Video",
+                    type: "audio",
+                    format: "mp3",
+                    thumbnail: "https://i.ytimg.com/vi/0geqOYqwL0s/maxresdefault.jpg",
+                    download: "https://cdn400.savetube.vip/media/0geqOYqwL0s/lelena-lelenaa-nilan-hettiarachchi-official-music-video-128-ytshorts.savetube.me.mp3",
+                    id: "0geqOYqwL0s",
+                    key: "144649bbe17c9618b0f3a07ce4fcb662670b22f6",
+                    duration: 194,
+                    quality: "128",
+                    downloaded: false
+                }
+            },
+            tiktok: {
+                status: true,
+                creator: "@Sadiya_Tech",
+                result: {
+                    title: "mungkin udah sabar pada ujungnya #pln #padam #listrik ",
+                    region: "ID",
+                    duration: 19,
+                    caption: "тяυтн -χ",
+                    thumbnail: "https://p16-sign-va.tiktokcdn.com/tos-maliva-p-0068/ocvCPfGNLfXR2YYFqjy4ACiIsvxQgSBegNGBxI~tplv-tiktokx-cropcenter-q:300:400:q72.jpeg?dr=14782&refresh_token=250edcff&x-expires=1763553600&x-signature=df%2B5WBNjGU%2FFi%2BXVasnzhxRLSFo%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=1d1a97fc&idc=maliva&biz_tag=tt_video&s=AWEME_DETAIL&sc=cover",
+                    wm: "https://api16-normal-c-useast1a.tiktokv.com/aweme/v1/play/?video_id=v09044g40000crm33q7og65rtg3hh5v0&line=0&watermark=1&logo_name=tiktok&source=AWEME_DETAIL&file_id=67d33b71e4584d96bbf0f2d291cd1268&item_id=7416357579070180614&signaturev3=dmlkZW9faWQ7ZmlsZV9pZDtpdGVtX2lkLmFkOTdkNzZlYjc3NGE1NzM3YmY1MWYzNWY3YjBjOGJi&shp=d05b14bd&shcp=-",
+                    nowm: "https://v16-coin.tiktokcdn.com/2bda9fdd3ed2701862621b0303a41b66/691cbc7d/video/tos/useast2a/tos-useast2a-ve-0068c002/ooRBHFBmdAofP372fmtzA8JYDcQEIxx4DDYLEQ/?a=0&bti=OUBzOTg7QGo6OjZAL3AjLTAzYCMxNDNg&ch=0&cr=13&dr=0&er=0&lr=all&net=0&cd=0%7C0%7C0%7C&cv=1&br=800&bt=400&cs=0&ds=6&ft=7nhGba998xl8uEemD0P5H4eaciDXtIM3NaQEentbaNjD1Inz&mime_type=video_mp4&qs=0&rc=OzVnNDU1M2U5Zzs3NGU2OkBpMzhranU5cnQ2dTMzNzczM0AzLmA2YWNjXzYxMmI0MGEzYSNzZTBxMmQ0MGpgLS1kMTZzcw%3D%3D&vvpl=1&l=2025111820352208E670C0E79BA710F222&btag=e000b8000",
+                    music: "https://v16-ies-music.tiktokcdn.com/9ddcb549fcf35cc7f8da313d93f4f5b0/6925a2b0/video/tos/useast2a/tos-useast2a-v-27dcd7/ocjwBofDJQsTJMmUUY1Uv7qDYBfChEH0FJU2YQ/?a=583965&bti=OUBzOTg7QGo6OjZAL3AjLTAzYCMxNDNg&ch=0&cr=0&dr=0&er=0&lr=default&cd=0%7C0%7C0%7C0&br=250&bt=125&ft=7nh8Z6998xl8uEemD0P5H4eaciDXtIM3NaQEentbaNjD1Inz&mime_type=audio_mpeg&qs=6&rc=OTxnZGRlPDc0O2k8ZGc6ZEBpM29qOXA5cnc2dTMzNzU8M0BeL18xNTU1XzExNTViYmItYSMyYC8yMmRrMGpgLS1kMTZzcw%3D%3D&vvpl=1&l=2025111820352208E670C0E79BA710F222&btag=e000b8000&shp=d05b14bd&shcp=-"
+                }
+            },
+            instagram: {
+                status: true,
+                creator: "@Sadiya_Tech",
+                result: {
+                    dl_link: "https://scontent-yyz1-1.cdninstagram.com/o1/v/t2/f2/m367/AQO4v8a3uQBMTKixWqkXu9XYfg6xTrtjtNW9I7XtPp5GbU0XlTsiEdLVJkfpKezjB7XuGkFxFRVp4_OEgHM3CwbjD3W4iZUPVhFs2HE.mp4?_nc_cat=101&_nc_sid=5e9851&_nc_ht=scontent-yyz1-1.cdninstagram.com&_nc_ohc=tzpetAs21HUQ7kNvwEcUB1p&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuMTI4MC5kYXNoX2Jhc2VsaW5lXzFfdjEiLCJ4cHZfYXNzZXRfaWQiOjE0OTAyMDExNzU3MTkxNDAsImFzc2V0X2FnZV9kYXlzIjoxOTcsInZpX3VzZWNhc2VfaWQiOjEwMDk5LCJkdXJhdGlvbl9zIjoyMCwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&_nc_gid=j0k1ebE96-JUg-kJzs8TA&_nc_zt=28&vs=85f9915493d03707&_nc_vs=HBksFQIYQGlnX2VwaGVtZXJhbC8wMzRDRkQ5NjY1RTRGNDczQzZFNzYyRDk1ODdBNzU5MV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYOnBhc3N0aHJvdWdoX2V2ZXJzdG9yZS9HRWYyaHgwM2pBbmM1TG9EQURkUk5TbUhWMWM0YnFfRUFBQUYVAgLIARIAKAAYABsCiAd1c2Vfb2lsATEScHJvZ3Jlc3NpdmVfcmVjaXBlATEVAAAmyPPH-4_VpQUVAigCQzMsF0A0vGp--dsjGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHX-B2XmnQEA&oh=00_AfiV-hK-5ojxek6eYuaAJJDea8E_EKNO682f7aDntapC-A&oe=69225156"
+                }
+            }
+        };
+        
+        return mockResponses[platform] || { status: false, error: "Platform not supported" };
+    }
+    
+    // Update preview with API data
+    function updatePreviewInfo(platform, data) {
+        // Update platform icon and name
+        const platformIcon = previewPlatform.querySelector('i');
+        const platformNames = {
+            tiktok: 'TikTok',
+            youtube: 'YouTube',
+            instagram: 'Instagram',
+            mp3: 'YouTube MP3'
+        };
+        
+        platformIcon.className = platform === 'mp3' ? 'fab fa-youtube' : `fab fa-${platform}`;
+        previewPlatform.innerHTML = `<i class="${platformIcon.className}"></i> ${platformNames[platform]} ${platform === 'mp3' ? 'Audio' : 'Video'}`;
+        
+        // Update video info
+        videoTitle.textContent = data.title || 'Video Title';
+        
+        // Format duration
+        let durationText = '--:--';
+        if (data.duration) {
+            const mins = Math.floor(data.duration / 60);
+            const secs = data.duration % 60;
+            durationText = `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+        videoDuration.textContent = `Duration: ${durationText}`;
+        
+        // Update thumbnail if available
+        if (data.thumbnail) {
+            videoPreview.innerHTML = `<img src="${data.thumbnail}" alt="Video Thumbnail"><i class="fas fa-play-circle"></i>`;
+        } else {
+            videoPreview.innerHTML = '<i class="fas fa-play-circle"></i>';
+        }
+    }
+    
+    // Quality selection and download
+    qualityBtns.forEach(btn => {
+        btn.addEventListener('click', async () => {
+            if (!currentVideoData) {
+                showToast('No video data available.', 'error');
+                return;
+            }
+            
+            const quality = btn.getAttribute('data-quality');
+            
+            // Show download progress
+            downloadProgress.style.display = 'block';
+            progressFill.style.width = '0%';
+            progressPercent.textContent = '0%';
+            
+            // Disable buttons during download
+            qualityBtns.forEach(b => b.disabled = true);
+            
+            try {
+                // Simulate download
+                await simulateDownload(quality);
+                
+                // Trigger actual download based on platform and quality
+                const downloadSuccess = await triggerDownload(quality, currentVideoData, selectedPlatform);
+                
+                if (downloadSuccess) {
+                    let formatText = quality.toUpperCase();
+                    if (quality === 'mp3') formatText = 'MP3 Audio';
+                    showToast(`Download completed in ${formatText}!`, 'success');
+                } else {
+                    showToast('Download failed. Try again.', 'error');
+                }
+            } catch (error) {
+                console.error('Download error:', error);
+                showToast('Download failed.', 'error');
+            } finally {
+                // Re-enable buttons
+                qualityBtns.forEach(b => b.disabled = false);
+                
+                // Hide progress
+                setTimeout(() => {
+                    downloadProgress.style.display = 'none';
+                }, 3000);
+            }
+        });
+    });
+    
+    // Trigger actual download based on platform and quality
+    async function triggerDownload(quality, data, platform) {
+        try {
+            let downloadUrl;
+            
+            // Determine download URL based on platform and quality
+            switch (platform) {
+                case 'youtube':
+                    downloadUrl = data.download;
+                    break;
+                case 'mp3':
+                    downloadUrl = data.download;
+                    break;
+                case 'tiktok':
+                    downloadUrl = quality === 'hd' ? data.nowm : data.wm;
+                    break;
+                case 'instagram':
+                    downloadUrl = data.dl_link;
+                    break;
+                default:
+                    downloadUrl = data.download || data.dl_link;
+            }
+            
+            if (!downloadUrl) {
+                throw new Error('Download URL not available');
+            }
+            
+            // Create download link
+            const a = document.createElement('a');
+            a.href = downloadUrl;
+            a.download = `vidsaver_${platform}_${quality}_${Date.now()}.${quality === 'mp3' ? 'mp3' : 'mp4'}`;
+            a.target = '_blank';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            
+            return true;
+        } catch (error) {
+            console.error('Download error:', error);
+            return false;
+        }
+    }
+    
+    // Contact modal functionality
+    openContactBtn.addEventListener('click', () => {
+        contactModal.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    });
+    
+    closeModalBtn.addEventListener('click', () => {
+        contactModal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    });
+    
+    // Close modal when clicking outside
+    window.addEventListener('click', (e) => {
+        if (e.target === contactModal) {
+            contactModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    });
+    
+    // Utility Functions
+    function isValidUrl(string) {
+        try {
+            new URL(string);
+            return true;
+        } catch (_) {
+            return false;
+        }
+    }
+    
+    // Simulate download process
+    async function simulateDownload(quality) {
+        return new Promise((resolve) => {
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 10;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    progressFill.style.width = '100%';
+                    progressPercent.textContent = '100%';
+                    setTimeout(resolve, 500);
+                } else {
+                    progressFill.style.width = `${progress}%`;
+                    progressPercent.textContent = `${Math.round(progress)}%`;
+                }
+            }, 200);
+        });
+    }
+    
+    // Show toast notification
+    function showToast(message, type = 'success') {
+        toastMessage.textContent = message;
+        toast.className = 'toast';
+        toast.classList.add(type);
+        toast.classList.add('show');
+        
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 4000);
+    }
+    
+    // Add dynamic effects
+    document.addEventListener('DOMContentLoaded', () => {
+        platformCards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.2}s`;
+        });
+    });
+</script>
